@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SkillMatch AI recommends sample internships based on student skills and career interests.">
+<title>SkillMatch AI | Smart Internship Finder</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--purple:#7c3aed;--bg:#f5f7ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#172554,#4338ca 65%,#7c3aed);color:white;padding:24px max(5vw,20px) 30px}
+.top{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px}.brand span{color:#c4b5fd}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:1px solid #ffffff55;background:#ffffff12;color:white;padding:9px 13px;border-radius:10px;cursor:pointer}
+nav button.active,nav button:hover{background:white;color:#312e81}
+.hero{max-width:1150px;margin:35px auto 0}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px}.hero p{color:#e0e7ff;max-width:650px;line-height:1.6;margin:0}
+main{max-width:1150px;margin:28px auto;padding:0 20px 60px}.page{display:none}.page.active{display:block}
+.section-title{margin:0 0 6px;font-size:25px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 8px 24px #1e293b08}
+label{display:block;font-weight:650;font-size:13px;margin:13px 0 7px}input,select{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:10px;background:white;font:inherit;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.skill{border:1px solid #cbd5e1;border-radius:20px;padding:7px 11px;font-size:13px;cursor:pointer;background:white}.skill.selected{background:#eef2ff;border-color:#6366f1;color:#3730a3;font-weight:700}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:white}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#eef2ff;color:#3730a3}.btn.small{padding:8px 11px;font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:17px}.stat strong{display:block;font-size:27px;color:#3730a3}.stat span{font-size:13px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:1;min-width:180px}.toolbar select{max-width:220px}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.job{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.job h3{margin:0 0 5px;font-size:18px}.company{color:var(--muted);font-size:13px}.matchrow{display:flex;justify-content:space-between;align-items:center;margin:15px 0 7px;font-size:13px;font-weight:700}.bar{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#8b5cf6);border-radius:20px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tag{font-size:11px;background:#f1f5f9;color:#475569;border-radius:20px;padding:5px 8px}.missing{font-size:13px;color:#b45309;line-height:1.5}.jobfooter{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}.empty{background:white;border:1px dashed #cbd5e1;border-radius:15px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+.profile-line{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}.profile-line:last-child{border:0}.roadmap li{margin:10px 0;color:#475569;line-height:1.5}
+footer{text-align:center;padding:22px;color:#64748b;font-size:12px}
+.notice{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;margin-bottom:18px}
+@media(max-width:760px){.layout,.jobs{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{margin-top:25px}.top{align-items:flex-start}nav{width:100%}nav button{flex:1}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">SkillMatch <span>AI</span></div>
+    <nav>
+      <button class="active" data-page="home">Home</button>
+      <button data-page="profile">My Profile</button>
+      <button data-page="internships">Find Internships</button>
+      <button data-page="dashboard">Dashboard</button>
+    </nav>
+  </div>
+  <div class="hero">
+    <h1>Find internships that<br>match your skills.</h1>
+    <p>Tell us what you know and what you want to learn. SkillMatch compares your skills with internship requirements and helps you discover your next opportunity.</p>
+  </div>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="notice"><strong>Demo version:</strong> This website uses example internship listings and a transparent skill-matching score. Listings are illustrative, not verified live vacancies.</div>
+  <div class="layout">
+    <div class="card">
+      <h2 class="section-title">Start with your skills</h2>
+      <p class="sub">Create a profile to get recommendations.</p>
+      <label for="quickName">Your name</label><input id="quickName" placeholder="e.g. Arun Kumar">
+      <label for="quickDomain">Preferred career domain</label>
+      <select id="quickDomain"><option value="">Choose a domain</option><option>AI / Machine Learning</option><option>Web Development</option><option>Data Science</option><option>Software Development</option><option>Cybersecurity</option><option>UI / UX Design</option></select>
+      <div class="actions"><button class="btn" id="startBtn">Build my profile</button></div>
+    </div>
+    <div class="card">
+      <h2 class="section-title">How it works</h2>
+      <ol class="roadmap">
+        <li><strong>Add your skills.</strong> Select technical and soft skills you already have.</li>
+        <li><strong>Choose a career domain.</strong> Tell us which kind of internship interests you.</li>
+        <li><strong>Explore matches.</strong> Compare match scores and required skills.</li>
+        <li><strong>Close your skill gaps.</strong> Use the suggested learning roadmap to prepare.</li>
+      </ol>
+      <button class="btn secondary" id="browseBtn">Explore sample internships</button>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <h2 class="section-title">Student profile</h2><p class="sub">Your details help us filter and rank internship suggestions.</p>
+  <div class="layout">
+    <div class="card">
+      <label for="name">Full name</label><input id="name" placeholder="Your full name">
+      <label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com">
+      <label for="college">College name</label><input id="college" placeholder="Your college">
+      <label for="department">Department</label><input id="department" placeholder="e.g. Computer Science">
+      <label for="year">Year of study</label><select id="year"><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduate</option></select>
+      <label for="domain">Preferred domain</label><select id="domain"><option value="">Select domain</option><option>AI / Machine Learning</option><option>Web Development</option><option>Data Science</option><option>Software Development</option><option>Cybersecurity</option><option>UI / UX Design</option></select>
+      <label for="mode">Preferred work mode</label><select id="mode"><option>Any</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Select your skills</h3><p class="muted">Choose all skills you currently have. You can add custom skills too.</p>
+      <div id="skillChoices" class="skills"></div>
+      <label for="customSkill">Add a custom skill</label>
+      <div style="display:flex;gap:8px"><input id="customSkill" placeholder="e.g. Figma"><button class="btn small" id="addSkill">Add</button></div>
+      <div class="actions"><button class="btn" id="saveProfile">Save profile & find matches</button></div>
+      <p id="profileMessage" class="muted" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="internships" class="page">
+  <h2 class="section-title">Recommended internships</h2><p class="sub">Ranked by how closely your selected skills match each sample opportunity.</p>
+  <div class="stats">
+    <div class="stat"><strong id="skillCount">0</strong><span>Skills in your profile</span></div>
+    <div class="stat"><strong id="matchCount">0</strong><span>Sample internships</span></div>
+    <div class="stat"><strong id="bestMatch">—</strong><span>Best match</span></div>
+  </div>
+  <div class="toolbar"><input id="searchJobs" placeholder="Search roles or companies..."><select id="filterDomain"><option value="">All domains</option><option>AI / Machine Learning</option><option>Web Development</option><option>Data Science</option><option>Software Development</option><option>Cybersecurity</option><option>UI / UX Design</option></select><select id="filterMode"><option value="">All work modes</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></div>
+  <div id="jobList" class="jobs"></div>
+</section>
+
+<section id="dashboard" class="page">
+  <h2 class="section-title">Your dashboard</h2><p class="sub">A quick view of your profile, saved opportunities and next learning steps.</p>
+  <div class="layout">
+    <div class="card"><h3 style="margin-top:0">Profile overview</h3><div id="profileOverview" class="muted">No profile saved yet. Add your details in My Profile.</div></div>
+    <div class="card"><h3 style="margin-top:0">Saved internships</h3><div id="savedList" class="muted">You have not saved any internships yet.</div></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3 style="margin-top:0">Your suggested learning roadmap</h3><div id="roadmap" class="muted">Save your profile and view internship matches to see suggested skills.</div></div>
+</section>
+</main>
+<footer>SkillMatch AI · Student project prototype · Demo listings only</footer>
+
+<script>
+const skillNames = ["C Programming","Python","Java","HTML","CSS","JavaScript","React","SQL","Machine Learning","Artificial Intelligence","Data Science","Communication","Problem Solving","Teamwork","Git","Figma","Excel","Cybersecurity"];
+const internships = [
+ {id:1,title:"Python Developer Intern",company:"CodeSpring (sample)",domain:"Software Development",mode:"Remote",duration:"8 weeks",skills:["Python","Problem Solving","Git","SQL"],url:"https://www.linkedin.com/jobs/"},
+ {id:2,title:"Machine Learning Intern",company:"AICore Labs (sample)",domain:"AI / Machine Learning",mode:"Hybrid",duration:"10 weeks",skills:["Python","Machine Learning","SQL","Mathematics"],url:"https://www.linkedin.com/jobs/"},
+ {id:3,title:"Frontend Developer Intern",company:"PixelWorks (sample)",domain:"Web Development",mode:"Remote",duration:"6 weeks",skills:["HTML","CSS","JavaScript","React"],url:"https://www.linkedin.com/jobs/"},
+ {id:4,title:"Data Analyst Intern",company:"InsightHub (sample)",domain:"Data Science",mode:"On-site",duration:"8 weeks",skills:["Python","SQL","Excel","Data Science"],url:"https://www.linkedin.com/jobs/"},
+ {id:5,title:"AI Research Intern",company:"NeuralNest (sample)",domain:"AI / Machine Learning",mode:"Remote",duration:"12 weeks",skills:["Python","Artificial Intelligence","Machine Learning","Problem Solving"],url:"https://www.linkedin.com/jobs/"},
+ {id:6,title:"Java Software Intern",company:"DevBridge (sample)",domain:"Software Development",mode:"Hybrid",duration:"8 weeks",skills:["Java","SQL","Problem Solving","Git"],url:"https://www.linkedin.com/jobs/"},
+ {id:7,title:"Cybersecurity Intern",company:"SecurePath (sample)",domain:"Cybersecurity",mode:"On-site",duration:"10 weeks",skills:["Cybersecurity","Python","Problem Solving","Communication"],url:"https://www.linkedin.com/jobs/"},
+ {id:8,title:"UI/UX Design Intern",company:"DesignMint (sample)",domain:"UI / UX Design",mode:"Remote",duration:"6 weeks",skills:["Figma","Communication","Teamwork"],url:"https://www.linkedin.com/jobs/"},
+ {id:9,title:"Web Design Intern",company:"BrightWeb (sample)",domain:"Web Development",mode:"Hybrid",duration:"6 weeks",skills:["HTML","CSS","JavaScript","Figma"],url:"https://www.linkedin.com/jobs/"},
+ {id:10,title:"Data Science Intern",company:"DataOrbit (sample)",domain:"Data Science",mode:"Remote",duration:"12 weeks",skills:["Python","Data Science","SQL","Excel"],url:"https://www.linkedin.com/jobs/"}
+];
+let selectedSkills = new Set();
+let profile = JSON.parse(localStorage.getItem("skillmatchProfile") || "null");
+let saved = JSON.parse(localStorage.getItem("skillmatchSaved") || "[]");
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="internships") renderJobs();
+ if(id==="dashboard") renderDashboard();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function renderSkills(){
+ const wrap=document.getElementById("skillChoices"); wrap.innerHTML="";
+ skillNames.forEach(s=>{
+  const b=document.createElement("button"); b.type="button"; b.className="skill"+(selectedSkills.has(s)?" selected":""); b.textContent=s;
+  b.addEventListener("click",()=>{selectedSkills.has(s)?selectedSkills.delete(s):selectedSkills.add(s);renderSkills();});
+  wrap.appendChild(b);
+ });
+}
+function loadProfile(){
+ if(!profile)return;
+ ["name","email","college","department","year","domain","mode"].forEach(k=>{if(document.getElementById(k))document.getElementById(k).value=profile[k]||"";});
+ selectedSkills=new Set(profile.skills||[]);renderSkills();
+}
+function saveProfile(){
+ const p={};["name","email","college","department","year","domain","mode"].forEach(k=>p[k]=document.getElementById(k).value.trim());
+ if(!p.name||!p.domain){document.getElementById("profileMessage").textContent="Please enter your name and choose a preferred domain.";return;}
+ if(p.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(p.email)){document.getElementById("profileMessage").textContent="Please enter a valid email address.";return;}
+ p.skills=[...selectedSkills];profile=p;localStorage.setItem("skillmatchProfile",JSON.stringify(profile));
+ document.getElementById("profileMessage").textContent="Profile saved successfully. Your recommendations are ready!";
+ renderJobs();renderDashboard();
+}
+function score(job){
+ if(!profile||!profile.skills||!profile.skills.length)return 0;
+ const have=new Set(profile.skills.map(x=>x.toLowerCase()));
+ const matched=job.skills.filter(s=>have.has(s.toLowerCase())).length;
+ const domainBonus=profile.domain===job.domain?10:0;
+ return Math.min(100,Math.round((matched/job.skills.length)*90+domainBonus));
+}
+function renderJobs(){
+ const list=document.getElementById("jobList");
+ const q=(document.getElementById("searchJobs").value||"").toLowerCase();
+ const d=document.getElementById("filterDomain").value, m=document.getElementById("filterMode").value;
+ let jobs=internships.map(j=>({...j,score:score(j)})).filter(j=>(!d||j.domain===d)&&(!m||j.mode===m)&&(!q||(j.title+" "+j.company+" "+j.skills.join(" ")).toLowerCase().includes(q)));
+ jobs.sort((a,b)=>b.score-a.score);
+ document.getElementById("skillCount").textContent=profile?.skills?.length||0;
+ document.getElementById("matchCount").textContent=jobs.length;
+ document.getElementById("bestMatch").textContent=jobs.length?jobs[0].score+"%":"—";
+ list.innerHTML="";
+ if(!jobs.length){list.innerHTML='<div class="empty">No internships match these filters. Try changing your search or filters.</div>';return;}
+ jobs.forEach(j=>{
+  const have=new Set((profile?.skills||[]).map(x=>x.toLowerCase()));
+  const missing=j.skills.filter(s=>!have.has(s.toLowerCase()));
+  const card=document.createElement("article");card.className="job";
+  const safeTitle=j.title.replace(/</g,"&lt;");
+  card.innerHTML=`<h3>${safeTitle}</h3><div class="company">${j.company} · ${j.domain}</div>
+   <div class="matchrow"><span>Skill match</span><strong>${j.score}%</strong></div><div class="bar"><span style="width:${j.score}%"></span></div>
+   <div class="tags">${j.skills.map(s=>`<span class="tag">${s}</span>`).join("")}</div>
+   <div class="muted">${j.duration} · ${j.mode}</div>
+   <p class="missing">${missing.length?"Learn next: "+missing.join(", "):"Great! You have all listed skills for this sample role."}</p>
+   <div class="jobfooter"><button class="btn small secondary" data-save="${j.id}">${saved.includes(j.id)?"Saved ✓":"☆ Save"}</button><a class="btn small" href="${j.url}" target="_blank" rel="noopener">Explore jobs ↗</a></div>`;
+  list.appendChild(card);
+ });
+ list.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click",()=>toggleSaved(Number(b.dataset.save))));
+}
+function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("skillmatchSaved",JSON.stringify(saved));renderJobs();renderDashboard();}
+function renderDashboard(){
+ const overview=document.getElementById("profileOverview");
+ if(profile){
+  overview.innerHTML="";
+  [["Name",profile.name],["College",profile.college||"Not provided"],["Department",profile.department||"Not provided"],["Year",profile.year||"Not provided"],["Preferred domain",profile.domain],["Skills",(profile.skills||[]).join(", ")||"None added"]].forEach(([k,v])=>{const row=document.createElement("div");row.className="profile-line";const a=document.createElement("strong");a.textContent=k;const b=document.createElement("span");b.textContent=v;row.append(a,b);overview.append(row);});
+ }else overview.textContent="No profile saved yet. Add your details in My Profile.";
+ const savedList=document.getElementById("savedList");savedList.innerHTML="";
+ const selected=internships.filter(j=>saved.includes(j.id));
+ if(!selected.length)savedList.textContent="You have not saved any internships yet.";
+ selected.forEach(j=>{const p=document.createElement("p");p.textContent=j.title+" — "+j.company;savedList.append(p);});
+ const roadmap=document.getElementById("roadmap");roadmap.innerHTML="";
+ if(!profile){roadmap.textContent="Save your profile to see suggested skills.";return;}
+ const ranked=internships.map(j=>({j,s:score(j)})).sort((a,b)=>b.s-a.s);
+ const best=ranked[0]?.j;
+ if(!best){roadmap.textContent="Add skills to receive suggestions.";return;}
+ const have=new Set((profile.skills||[]).map(s=>s.toLowerCase()));
+ const gaps=best.skills.filter(s=>!have.has(s.toLowerCase()));
+ const h=document.createElement("p");h.innerHTML="<strong>Suggested target:</strong> "+best.title+" ("+score(best)+"% match)";roadmap.append(h);
+ if(gaps.length){const p=document.createElement("p");p.textContent="Prioritise learning: "+gaps.join(", ");roadmap.append(p);}
+ else{const p=document.createElement("p");p.textContent="You have all the listed skills for this sample internship. Practise with a project and prepare your resume.";roadmap.append(p);}
+ const note=document.createElement("p");note.className="muted";note.textContent="Roadmap is based on the sample internship with the highest score. Choose a different role to explore other skill gaps.";roadmap.append(note);
+}
+document.getElementById("addSkill").addEventListener("click",()=>{const input=document.getElementById("customSkill"),s=input.value.trim();if(s&&!selectedSkills.has(s)){selectedSkills.add(s);if(!skillNames.includes(s))skillNames.push(s);renderSkills();input.value="";}});
+document.getElementById("saveProfile").addEventListener("click",saveProfile);
+document.getElementById("startBtn").addEventListener("click",()=>{const n=document.getElementById("quickName").value.trim(),d=document.getElementById("quickDomain").value;if(n)document.getElementById("name").value=n;if(d)document.getElementById("domain").value=d;showPage("profile");});
+document.getElementById("browseBtn").addEventListener("click",()=>showPage("internships"));
+["searchJobs","filterDomain","filterMode"].forEach(id=>document.getElementById(id).addEventListener(id==="searchJobs"?"input":"change",renderJobs));
+renderSkills();loadProfile();renderJobs();renderDashboard();
+</script>
+</body>
+</html>
